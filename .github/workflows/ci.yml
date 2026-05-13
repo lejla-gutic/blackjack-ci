@@ -1,0 +1,80 @@
+name: Python CI
+
+on:
+  push:
+
+jobs:
+  test-linux-python310:
+    name: Test on Linux with Python 3.10
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.10
+        uses: actions.setuo-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests and save report
+        run: python -m unittest discover tests > test-results-linux-python310.txt
+
+      - name: Upload test report
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-python310-test-results
+          path: test-results-linux-python310.txt
+
+  test-linux-python311:
+      name: Test on Linux with Python 3.11
+      runs-on: ubuntu-latest
+
+      steps:
+        - name: Checkout repository
+          uses: actions/checkout@v4
+
+        - name: Setup Python 3.11
+          uses: actions/setup-python@v5
+          with:
+            python-version: '3.11'
+
+        - name: Install dependencies
+          run: pip install -r requirements.txt
+
+        - name: Run unit tests and save report
+          run: python -m unittest discover tests > test-results-linux-python311.txt
+
+        - name: Upload test report
+          uses: actions/upload-artifact@v4
+          with:
+            name: linux-python311-test-results
+            path: test-results-linux-python311.txt
+
+  test-windows-python311:
+    name: Test on Windows with Python 3.11
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run unit tests and save report
+        run: python -m unittest discover tests > test-results-windows-python311.txt
+
+      - name: Upload test report
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-python311-test-results
+          path: test-results-windows-python311.txt
